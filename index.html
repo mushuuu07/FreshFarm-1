@@ -57,7 +57,7 @@
     <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-emerald-900/10 shadow-sm">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
             <!-- Logo -->
-            <a href="#" class="flex items-center gap-2.5 group">
+            <a href="#" onclick="goHome(); return false;" aria-label="FreshFarm home" class="flex items-center gap-2.5 group">
                 <div class="w-10 h-10 rounded-xl bg-forest flex items-center justify-center text-white shadow-sm group-hover:bg-leaf transition-colors">
                     <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M12 22c0-5 0-9-3-12-3-3-7-3-7-3s0 4 3 7c3 3 7 3 7 3m0 5c0-5 0-9 3-12 3-3 7-3 7-3s0 4-3 7c-3 3-7 3-7 3"/>
@@ -71,16 +71,16 @@
 
             <!-- Navigation Links -->
             <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-gray-600">
-                <a href="#browse-crops" class="hover:text-forest transition-colors">Browse Crops</a>
-                <a href="#featured-farmers" class="hover:text-forest transition-colors">Farmers</a>
-                <a href="#how-it-works" class="hover:text-forest transition-colors">How It Works</a>
+                <a href="#" onclick="browseItems(); return false;" class="hover:text-forest transition-colors">Browse Crops</a>
+                <a href="#" onclick="openFarmerPage(); return false;" class="hover:text-forest transition-colors">Farmer Portal</a>
+                <a href="#" onclick="goHome(); setTimeout(() => document.getElementById('home-how-it-works').scrollIntoView({behavior:'smooth'}), 80); return false;" class="hover:text-forest transition-colors">How It Works</a>
             </nav>
 
             <!-- Action Button -->
             <div class="flex items-center gap-3">
-                <button onclick="openListModal()" class="inline-flex items-center gap-1.5 bg-forest hover:bg-leaf text-white text-sm font-semibold px-4 py-2.5 rounded-xl shadow-sm transition-colors cursor-pointer">
+                <button onclick="openFarmerPage()" class="inline-flex items-center gap-1.5 bg-forest hover:bg-leaf text-white text-sm font-semibold px-4 py-2.5 rounded-xl shadow-sm transition-colors cursor-pointer">
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/></svg>
-                    <span>List Your Crop</span>
+                    <span>Farmer Login</span>
                 </button>
             </div>
         </div>
@@ -114,8 +114,8 @@
                         <svg class="w-5 h-5 text-gray-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z"/></svg>
                         <input id="heroSearch" type="text" placeholder="Search crops, farmers, or villages (e.g., Tomatoes, Shorapur)..." class="w-full py-2.5 text-sm text-gray-800 placeholder-gray-400 focus:outline-none">
                     </div>
-                    <button onclick="scrollToCrops()" class="bg-amberharvest hover:bg-amber-600 text-white font-semibold text-sm px-6 py-3 rounded-xl transition-colors cursor-pointer shrink-0">
-                        Find Crops
+                    <button onclick="browseItems()" class="bg-amberharvest hover:bg-amber-600 text-white font-semibold text-sm px-6 py-3 rounded-xl transition-colors cursor-pointer shrink-0">
+                        Browse Items
                     </button>
                 </div>
 
@@ -126,7 +126,7 @@
                         <div class="text-xs sm:text-sm text-emerald-100 mt-0.5">Active Farmers</div>
                     </div>
                     <div>
-                        <div class="text-2xl sm:text-3xl font-extrabold text-white" id="stat-crops">16</div>
+                        <div class="text-2xl sm:text-3xl font-extrabold text-white" id="stat-crops">26</div>
                         <div class="text-xs sm:text-sm text-emerald-100 mt-0.5">Fresh Crops Listed</div>
                     </div>
                     <div>
@@ -138,6 +138,149 @@
         </div>
     </section>
 
+
+    <!-- Home page content: continues below the hero through the footer -->
+    <div id="homeContent">
+        <!-- Why FreshFarm -->
+        <section class="py-16 md:py-20 bg-white">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid lg:grid-cols-2 gap-12 items-center">
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-[0.18em] text-amberharvest">A better way to buy fresh</span>
+                        <h2 class="text-3xl md:text-4xl font-extrabold text-forest mt-3 leading-tight">Good food starts with a fair connection.</h2>
+                        <p class="text-gray-600 leading-7 mt-5">FreshFarm brings local farmers and customers closer together. Discover seasonal harvests, compare farm-gate prices and connect directly with the people who grow your food.</p>
+                        <div class="flex flex-wrap gap-3 mt-7">
+                            <button onclick="browseItems()" class="bg-forest hover:bg-leaf text-white font-semibold px-6 py-3 rounded-xl transition-colors">Explore the marketplace</button>
+                            <button onclick="openFarmerPage()" class="border border-forest/20 hover:border-forest text-forest font-semibold px-6 py-3 rounded-xl transition-colors">I'm a farmer</button>
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-2 gap-4">
+                        <div class="rounded-3xl bg-emerald-50 p-6 md:p-8">
+                            <div class="w-12 h-12 rounded-2xl bg-white text-forest flex items-center justify-center text-2xl shadow-sm">🌱</div>
+                            <h3 class="font-bold text-forest text-lg mt-5">Locally grown</h3>
+                            <p class="text-sm text-gray-600 mt-2 leading-6">Find produce grown by farmers in your region.</p>
+                        </div>
+                        <div class="rounded-3xl bg-amber-50 p-6 md:p-8 mt-8">
+                            <div class="w-12 h-12 rounded-2xl bg-white text-amber-700 flex items-center justify-center text-2xl shadow-sm">🤝</div>
+                            <h3 class="font-bold text-forest text-lg mt-5">Direct connection</h3>
+                            <p class="text-sm text-gray-600 mt-2 leading-6">Talk directly with growers about their harvest.</p>
+                        </div>
+                        <div class="rounded-3xl bg-orange-50 p-6 md:p-8">
+                            <div class="w-12 h-12 rounded-2xl bg-white text-orange-700 flex items-center justify-center text-2xl shadow-sm">🧺</div>
+                            <h3 class="font-bold text-forest text-lg mt-5">Fresh choices</h3>
+                            <p class="text-sm text-gray-600 mt-2 leading-6">Browse seasonal vegetables, fruits and grains.</p>
+                        </div>
+                        <div class="rounded-3xl bg-lime-50 p-6 md:p-8 mt-8">
+                            <div class="w-12 h-12 rounded-2xl bg-white text-lime-700 flex items-center justify-center text-2xl shadow-sm">₹</div>
+                            <h3 class="font-bold text-forest text-lg mt-5">Clear pricing</h3>
+                            <p class="text-sm text-gray-600 mt-2 leading-6">See listed prices and make informed choices.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Categories -->
+        <section class="py-16 md:py-20 bg-cream">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-2xl mx-auto">
+                    <span class="text-xs font-bold uppercase tracking-[0.18em] text-amberharvest">Explore the harvest</span>
+                    <h2 class="text-3xl md:text-4xl font-extrabold text-forest mt-3">Fresh from every field</h2>
+                    <p class="text-gray-600 mt-4">Browse a range of farm produce and find what you need from local growers.</p>
+                </div>
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-6 mt-10">
+                    <button onclick="browseItems()" class="text-left bg-white rounded-2xl p-5 md:p-6 border border-emerald-900/5 card-hover">
+                        <div class="text-4xl">🥬</div><h3 class="font-bold text-forest mt-4">Vegetables</h3><p class="text-sm text-gray-500 mt-1">Everyday fresh picks</p>
+                    </button>
+                    <button onclick="browseItems()" class="text-left bg-white rounded-2xl p-5 md:p-6 border border-emerald-900/5 card-hover">
+                        <div class="text-4xl">🍎</div><h3 class="font-bold text-forest mt-4">Fruits</h3><p class="text-sm text-gray-500 mt-1">Seasonal favourites</p>
+                    </button>
+                    <button onclick="browseItems()" class="text-left bg-white rounded-2xl p-5 md:p-6 border border-emerald-900/5 card-hover">
+                        <div class="text-4xl">🌾</div><h3 class="font-bold text-forest mt-4">Grains</h3><p class="text-sm text-gray-500 mt-1">Staples from local farms</p>
+                    </button>
+                    <button onclick="browseItems()" class="text-left bg-white rounded-2xl p-5 md:p-6 border border-emerald-900/5 card-hover">
+                        <div class="text-4xl">🌿</div><h3 class="font-bold text-forest mt-4">Other produce</h3><p class="text-sm text-gray-500 mt-1">More from the harvest</p>
+                    </button>
+                </div>
+                <div class="text-center mt-9"><button onclick="browseItems()" class="text-forest font-bold hover:text-leaf transition-colors">View all available crops →</button></div>
+            </div>
+        </section>
+
+        <!-- How it works -->
+        <section id="home-how-it-works" class="py-16 md:py-20 bg-white">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-2xl mx-auto">
+                    <span class="text-xs font-bold uppercase tracking-[0.18em] text-amberharvest">Simple and transparent</span>
+                    <h2 class="text-3xl md:text-4xl font-extrabold text-forest mt-3">How FreshFarm works</h2>
+                    <p class="text-gray-600 mt-4">A straightforward way for customers and farmers to connect.</p>
+                </div>
+                <div class="grid md:grid-cols-3 gap-8 mt-12">
+                    <div class="relative rounded-2xl border border-gray-100 p-7 shadow-sm">
+                        <span class="text-xs font-extrabold text-amberharvest tracking-widest">STEP 01</span><div class="text-3xl mt-4">🔎</div>
+                        <h3 class="text-lg font-bold text-forest mt-4">Discover produce</h3><p class="text-sm text-gray-600 leading-6 mt-2">Explore crop listings and check availability, location and listed prices.</p>
+                    </div>
+                    <div class="relative rounded-2xl border border-gray-100 p-7 shadow-sm">
+                        <span class="text-xs font-extrabold text-amberharvest tracking-widest">STEP 02</span><div class="text-3xl mt-4">👨‍🌾</div>
+                        <h3 class="text-lg font-bold text-forest mt-4">Connect with farmers</h3><p class="text-sm text-gray-600 leading-6 mt-2">Choose a listing and contact the farmer directly to discuss your needs.</p>
+                    </div>
+                    <div class="relative rounded-2xl border border-gray-100 p-7 shadow-sm">
+                        <span class="text-xs font-extrabold text-amberharvest tracking-widest">STEP 03</span><div class="text-3xl mt-4">🧺</div>
+                        <h3 class="text-lg font-bold text-forest mt-4">Arrange your purchase</h3><p class="text-sm text-gray-600 leading-6 mt-2">Confirm quantity, collection or delivery details directly with the grower.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Farmer callout -->
+        <section class="py-16 md:py-20 bg-emerald-50">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="rounded-3xl bg-gradient-to-r from-forest to-leaf p-8 md:p-12 text-white flex flex-col lg:flex-row items-start lg:items-center justify-between gap-8">
+                    <div class="max-w-2xl">
+                        <span class="text-xs font-bold uppercase tracking-[0.18em] text-amber-300">For our farming community</span>
+                        <h2 class="text-3xl md:text-4xl font-extrabold mt-3">Your harvest deserves a wider market.</h2>
+                        <p class="text-emerald-50/90 leading-7 mt-4">List your crops, share availability and help more customers discover what you grow.</p>
+                    </div>
+                    <button onclick="openFarmerPage()" class="shrink-0 bg-white text-forest hover:bg-amber-50 font-bold px-7 py-3.5 rounded-xl transition-colors">Open Farmer Portal →</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Home page footer -->
+        <footer class="bg-forest text-emerald-50">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-14">
+                <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-10">
+                    <div class="lg:col-span-2">
+                        <div class="flex items-center gap-2.5">
+                            <div class="w-10 h-10 rounded-xl bg-white/10 flex items-center justify-center text-white text-xl">🌱</div>
+                            <span class="text-2xl font-extrabold tracking-tight">Fresh<span class="text-amber-300">Farm</span></span>
+                        </div>
+                        <p class="text-sm text-emerald-100/75 leading-7 max-w-md mt-5">Bringing farmers and customers closer through a simple, transparent farm-to-table marketplace. Fresh choices, fair connections and stronger local communities.</p>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-white mb-4">Explore</h3>
+                        <ul class="space-y-3 text-sm text-emerald-100/80">
+                            <li><button onclick="browseItems()" class="hover:text-white">Browse crops</button></li>
+                            <li><a href="#home-how-it-works" class="hover:text-white">How it works</a></li>
+                            <li><button onclick="openFarmerPage()" class="hover:text-white">Farmer portal</button></li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-white mb-4">Our promise</h3>
+                        <ul class="space-y-3 text-sm text-emerald-100/80">
+                            <li>Direct farmer connections</li><li>Transparent listed prices</li><li>Local harvest discovery</li><li>Community-first approach</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="border-t border-white/15 mt-10 pt-6 flex flex-col sm:flex-row justify-between gap-3 text-xs text-emerald-100/60">
+                    <p>© 2026 FreshFarm. Growing better connections.</p>
+                    <p>Fresh from the farm. Connected to your table.</p>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Marketplace page: opens after Browse Items is clicked -->
+    <div id="marketPage" class="hidden">
     <!-- 3. Filter & Sort Bar -->
     <main id="browse-crops" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 md:py-14">
         <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
@@ -292,7 +435,7 @@
                         <li><a href="#browse-crops" class="hover:text-white transition-colors">Browse Live Crops</a></li>
                         <li><a href="#featured-farmers" class="hover:text-white transition-colors">Local Farmers</a></li>
                         <li><a href="#how-it-works" class="hover:text-white transition-colors">How It Works</a></li>
-                        <li><button onclick="openListModal()" class="hover:text-white transition-colors cursor-pointer">List Your Crop</button></li>
+                        <li><button onclick="openFarmerPage()" class="hover:text-white transition-colors cursor-pointer">Farmer Portal</button></li>
                     </ul>
                 </div>
                 <div>
@@ -307,6 +450,43 @@
             </div>
         </div>
     </footer>
+    </div><!-- /marketPage -->
+
+    <!-- Farmer-only page -->
+    <section id="farmerPage" class="hidden min-h-[75vh] bg-cream py-12 px-4 sm:px-6">
+        <div class="max-w-xl mx-auto">
+            <button onclick="goHome()" class="mb-6 inline-flex items-center gap-2 text-sm font-semibold text-leaf hover:text-forest">← Back to Home</button>
+            <div class="bg-white rounded-3xl border border-gray-100 shadow-sm overflow-hidden">
+                <div class="bg-gradient-to-br from-forest via-leaf to-meadow text-white p-8 text-center">
+                    <div class="w-14 h-14 mx-auto rounded-2xl bg-white/15 flex items-center justify-center text-2xl mb-4">🌾</div>
+                    <h2 class="text-2xl font-extrabold">Farmer Portal</h2>
+                    <p class="text-sm text-emerald-50 mt-2">Secure access for FreshFarm farmers</p>
+                </div>
+                <div id="farmerLoginPanel" class="p-7">
+                    <h3 class="text-lg font-bold text-forest">Farmer Authentication</h3>
+                    <p class="text-sm text-gray-500 mt-1 mb-5">Enter your 4-digit farmer PIN to continue.</p>
+                    <form id="farmerLoginForm" class="space-y-4" onsubmit="return false;">
+                        <label class="block text-xs font-semibold text-gray-700">Authentication PIN</label>
+                        <input id="farmerPin" type="password" inputmode="numeric" maxlength="4" pattern="[0-9]{4}" required placeholder="Enter 4-digit PIN" class="w-full rounded-xl border border-gray-200 px-4 py-3 text-sm tracking-[0.4em] text-center focus:outline-none focus:border-leaf">
+                        <p id="farmerPinError" class="hidden text-sm text-red-600">Incorrect PIN. Please try again.</p>
+                        <button type="button" onclick="verifyFarmerPin(event)" class="w-full bg-forest hover:bg-leaf text-white font-bold py-3 rounded-xl transition-colors">Access Farmer Dashboard</button>
+                    </form>
+                </div>
+                <div id="farmerDashboard" class="hidden p-7">
+                    <div class="flex items-center justify-between gap-3 mb-5">
+                        <div><h3 class="text-lg font-bold text-forest">Welcome, Farmer!</h3><p class="text-sm text-gray-500">Manage your harvest listings.</p></div>
+                        <button onclick="farmerLogout()" class="text-xs font-semibold text-red-600 bg-red-50 px-3 py-2 rounded-lg">Logout</button>
+                    </div>
+                    <div class="bg-emerald-50 border border-emerald-100 rounded-2xl p-5 mb-5">
+                        <div class="text-2xl mb-2">🥬</div><h4 class="font-bold text-forest">List a New Harvest</h4>
+                        <p class="text-sm text-gray-600 mt-1">Add your crop details and make your harvest visible to buyers.</p>
+                        <button onclick="openListModal()" class="mt-4 w-full bg-amberharvest hover:bg-amber-600 text-white font-bold py-3 rounded-xl transition-colors">+ List Your Crop</button>
+                    </div>
+                    <button onclick="browseItems()" class="w-full border border-gray-200 text-forest font-semibold py-3 rounded-xl hover:bg-gray-50">View Marketplace</button>
+                </div>
+            </div>
+        </div>
+    </section>
 
     <!-- 5A. Farmer Contact & Crop Details Modal -->
     <div id="detailModal" class="fixed inset-0 z-50 hidden bg-black/50 backdrop-blur-sm flex items-center justify-center p-4">
@@ -477,7 +657,7 @@
 
     <!-- Application Logic -->
     <script>
-        const STORAGE_KEY = 'freshfarm_crops_v2';
+        const STORAGE_KEY = 'freshfarm_crops_v4';
 
         const defaultCrops = [
             {
@@ -735,6 +915,166 @@
                 organic: true,
                 image: 'https://images.unsplash.com/photo-1567375698348-5d9d5ae99de0?auto=format&fit=crop&w=800&q=80',
                 notes: 'Crisp, tender French beans picked this morning. Low fiber and sweet flavor.'
+            },
+            {
+                id: 17,
+                name: 'Fresh Green Capsicum',
+                category: 'Vegetables',
+                price: 68,
+                unit: 'kg',
+                qty: 160,
+                farmer: 'Ramesh Gowda',
+                farmName: 'Green Valley Farm',
+                location: 'Hoskote, Bengaluru Rural',
+                phone: '9845012371',
+                harvestDate: '2026-12-25',
+                organic: true,
+                image: 'https://images.unsplash.com/photo-1563565375-f3fdfdbefa83?auto=format&fit=crop&w=800&q=80',
+                notes: 'Firm, glossy green capsicums harvested fresh. Suitable for curries, salads and stuffing.'
+            },
+            {
+                id: 18,
+                name: 'Fresh Cauliflower',
+                category: 'Vegetables',
+                price: 42,
+                unit: 'kg',
+                qty: 210,
+                farmer: 'Lakshmi Devi',
+                farmName: 'Devi Fresh Fields',
+                location: 'Doddaballapur, Karnataka',
+                phone: '9845012372',
+                harvestDate: '2026-12-25',
+                organic: false,
+                image: 'https://images.unsplash.com/photo-1568584711075-3d021a7c3ca3?auto=format&fit=crop&w=800&q=80',
+                notes: 'Compact white cauliflower heads with fresh green leaves, picked for the local market.'
+            },
+            {
+                id: 19,
+                name: 'Farm Fresh Cabbage',
+                category: 'Vegetables',
+                price: 28,
+                unit: 'kg',
+                qty: 300,
+                farmer: 'Manjunath S',
+                farmName: 'Siri Horticulture Farm',
+                location: 'Chikkaballapur, Karnataka',
+                phone: '9845012373',
+                harvestDate: '2026-12-26',
+                organic: true,
+                image: 'https://images.unsplash.com/photo-1594282486552-05b4d80fbb9f?auto=format&fit=crop&w=800&q=80',
+                notes: 'Crisp green cabbage heads, ideal for salads, stir-fries and everyday cooking.'
+            },
+            {
+                id: 20,
+                name: 'Fresh Brinjal',
+                category: 'Vegetables',
+                price: 36,
+                unit: 'kg',
+                qty: 175,
+                farmer: 'Savitri Patil',
+                farmName: 'Patil Family Farms',
+                location: 'Vijayapura, Karnataka',
+                phone: '9845012374',
+                harvestDate: '2026-12-25',
+                organic: true,
+                image: 'https://images.unsplash.com/photo-1659261200848-7f2e7e0d5d7a?auto=format&fit=crop&w=800&q=80',
+                notes: 'Fresh purple brinjals with tender flesh, suitable for sambar, curries and roasting.'
+            },
+            {
+                id: 21,
+                name: 'Fresh Cucumbers',
+                category: 'Vegetables',
+                price: 30,
+                unit: 'kg',
+                qty: 240,
+                farmer: 'Naveen Kumar',
+                farmName: 'Naveen Organic Gardens',
+                location: 'Ramanagara, Karnataka',
+                phone: '9845012375',
+                harvestDate: '2026-12-26',
+                organic: true,
+                image: 'https://images.unsplash.com/photo-1604977042946-1eecc30f269e?auto=format&fit=crop&w=800&q=80',
+                notes: 'Cool, crunchy cucumbers harvested at a tender stage for salads and fresh meals.'
+            },
+            {
+                id: 22,
+                name: 'Fresh Okra (Ladies Finger)',
+                category: 'Vegetables',
+                price: 44,
+                unit: 'kg',
+                qty: 130,
+                farmer: 'Geetha M',
+                farmName: 'Malenadu Growers',
+                location: 'Tumakuru, Karnataka',
+                phone: '9845012376',
+                harvestDate: '2026-12-26',
+                organic: false,
+                image: 'https://images.unsplash.com/photo-1589927986089-35812388d1f4?auto=format&fit=crop&w=800&q=80',
+                notes: 'Tender green okra pods picked young for a soft texture and great flavour.'
+            },
+            {
+                id: 23,
+                name: 'Fresh Bitter Gourd',
+                category: 'Vegetables',
+                price: 48,
+                unit: 'kg',
+                qty: 95,
+                farmer: 'Chandru B',
+                farmName: 'Bharat Vegetable Farm',
+                location: 'Mysuru, Karnataka',
+                phone: '9845012377',
+                harvestDate: '2026-12-24',
+                organic: true,
+                image: 'https://images.unsplash.com/photo-1605197378547-2e7c1d3f4b9a?auto=format&fit=crop&w=800&q=80',
+                notes: 'Fresh green bitter gourds selected for traditional home cooking.'
+            },
+            {
+                id: 24,
+                name: 'Fresh Beetroot',
+                category: 'Vegetables',
+                price: 34,
+                unit: 'kg',
+                qty: 180,
+                farmer: 'Farzana Begum',
+                farmName: 'Sunrise Farm Produce',
+                location: 'Kolar, Karnataka',
+                phone: '9845012378',
+                harvestDate: '2026-12-25',
+                organic: true,
+                image: 'https://images.unsplash.com/photo-1577003833619-76bbd7f82948?auto=format&fit=crop&w=800&q=80',
+                notes: 'Deep-red beetroot with firm texture, freshly lifted and cleaned for sale.'
+            },
+            {
+                id: 25,
+                name: 'Fresh Radish',
+                category: 'Vegetables',
+                price: 26,
+                unit: 'kg',
+                qty: 140,
+                farmer: 'Prakash Hegde',
+                farmName: 'Hegde Green Acres',
+                location: 'Hassan, Karnataka',
+                phone: '9845012379',
+                harvestDate: '2026-12-26',
+                organic: true,
+                image: 'https://images.unsplash.com/photo-1582515073490-39981397c445?auto=format&fit=crop&w=800&q=80',
+                notes: 'Crisp white radishes harvested fresh with a mild peppery taste.'
+            },
+            {
+                id: 26,
+                name: 'Fresh Broccoli',
+                category: 'Vegetables',
+                price: 85,
+                unit: 'kg',
+                qty: 75,
+                farmer: 'Asha N',
+                farmName: 'Hillview Fresh Farms',
+                location: 'Madikeri, Karnataka',
+                phone: '9845012380',
+                harvestDate: '2026-12-25',
+                organic: true,
+                image: 'https://images.unsplash.com/photo-1459411621453-7b03977f4bfc?auto=format&fit=crop&w=800&q=80',
+                notes: 'Fresh green broccoli florets with firm heads, ideal for steaming and stir-fries.'
             }
         ];
 
@@ -755,7 +1095,9 @@
         function init() {
             try {
                 const stored = JSON.parse(localStorage.getItem(STORAGE_KEY));
-                if (Array.isArray(stored) && stored.length > 0) {
+                if (Array.isArray(stored) && stored.length > 0 &&
+                    stored.every(c => c && typeof c.name === 'string' &&
+                        typeof c.category === 'string' && Number.isFinite(Number(c.price)))) {
                     crops = stored;
                 } else {
                     crops = [...defaultCrops];
@@ -993,7 +1335,7 @@
             document.getElementById('cropForm').reset();
             closeModal('listModal');
             showToast(`${newCrop.name} is now live on FreshFarm!`);
-            scrollToCrops();
+            browseItems();
         }
 
         function resetFilters() {
@@ -1009,8 +1351,57 @@
             renderCrops();
         }
 
+        // Simple page navigation while keeping the original FreshFarm styling.
+        function showPage(page) {
+            document.getElementById('homeContent').classList.toggle('hidden', page !== 'home');
+            document.getElementById('marketPage').classList.toggle('hidden', page !== 'market');
+            document.getElementById('farmerPage').classList.toggle('hidden', page !== 'farmer');
+            // The hero is the landing page; hide it on the marketplace and farmer pages.
+            const hero = document.querySelector('body > section.relative');
+            if (hero) hero.classList.toggle('hidden', page !== 'home');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function goHome() {
+            showPage('home');
+        }
+
+        function browseItems() {
+            showPage('market');
+            renderCrops();
+        }
+
+        function openFarmerPage() {
+            showPage('farmer');
+        }
+
+        function verifyFarmerPin(event) {
+            if (event) event.preventDefault();
+            const pinInput = document.getElementById('farmerPin');
+            const pin = (pinInput.value || '').trim();
+
+            if (pin === '0000') {
+                document.getElementById('farmerPinError').classList.add('hidden');
+                document.getElementById('farmerLoginPanel').classList.add('hidden');
+                document.getElementById('farmerDashboard').classList.remove('hidden');
+                pinInput.value = '';
+            } else {
+                document.getElementById('farmerPinError').classList.remove('hidden');
+                pinInput.value = '';
+                pinInput.focus();
+            }
+            return false;
+        }
+
+        function farmerLogout() {
+            document.getElementById('farmerDashboard').classList.add('hidden');
+            document.getElementById('farmerLoginPanel').classList.remove('hidden');
+            document.getElementById('farmerPinError').classList.add('hidden');
+            showPage('home');
+        }
+
         function scrollToCrops() {
-            document.getElementById('browse-crops').scrollIntoView({ behavior: 'smooth' });
+            browseItems();
         }
 
         let toastTimer;
@@ -1029,7 +1420,15 @@
             });
         });
 
-        window.onload = init;
+        // Expose functions used by the page's inline buttons.
+        window.browseItems = browseItems;
+        window.openFarmerPage = openFarmerPage;
+        window.goHome = goHome;
+        window.verifyFarmerPin = verifyFarmerPin;
+        window.farmerLogout = farmerLogout;
+        window.openListModal = openListModal;
+
+        document.addEventListener('DOMContentLoaded', init);
     </script>
 </body>
 </html>
